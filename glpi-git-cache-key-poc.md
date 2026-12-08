@@ -17,4 +17,6 @@ Choix du PoC :
 **Why:** séparer « est-ce une prod ? » (env) de « le cache suit-il le code ? » (clé de cache).
 Suite (2026-11-26, décision de Johan) : GLPI_FILES_VERSION ajouté au namespace des caches Redis/Memcached ; option `cache:clear --obsolete` qui supprime les répertoires `<version>-<env>` des autres versions ; menu en session périmé jusqu'à reconnexion accepté.
 
-**How to apply:** limites restantes — anciennes clés Redis/Memcached orphelines (sans TTL), reftable non géré (revision null → ancien comportement de clé). Viser main, pas 11.0/bf.
+Retours de Cédric (PR #26450, 2026-12-08) : `sha1_file('.git/HEAD')` refusé (HEAD ne bouge pas sur `git pull`) ; révision illisible → plus de surveillance en prod, repli sur le CRC du fichier de version (revert de 5b14ad4c4c) ; support des worktrees liés retiré (`.git` fichier → null). Sur numaios, worktree `/var/www/projects/teclib/glpi/feature/git-aware-cache-key`, commits 2dc175a0c9 et 6461aee68d non poussés.
+
+**How to apply:** limites restantes — anciennes clés Redis/Memcached orphelines (sans TTL) ; reftable, worktrees et submodules non gérés (revision null → clé = version + CRC, comme une archive). Viser main, pas 11.0/bf.
