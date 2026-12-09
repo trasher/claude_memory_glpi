@@ -19,4 +19,6 @@ Suite (2026-11-26, décision de Johan) : GLPI_FILES_VERSION ajouté au namespace
 
 Retours de Cédric (PR #26450, 2026-12-08) : `sha1_file('.git/HEAD')` refusé (HEAD ne bouge pas sur `git pull`) ; révision illisible → plus de surveillance en prod, repli sur le CRC du fichier de version (revert de 5b14ad4c4c) ; support des worktrees liés retiré (`.git` fichier → null). Sur numaios, worktree `/var/www/projects/teclib/glpi/feature/git-aware-cache-key`, commits 2dc175a0c9 et 6461aee68d non poussés.
 
+Nettoyage des namespaces Redis obsolètes (retour CodeRabbit du 2026-12-09) : écarté par Johan, trop de modifications pour trop peu de gain ; on répond « limite connue ».
+
 **How to apply:** limites restantes — anciennes clés Redis/Memcached orphelines (sans TTL) ; reftable, worktrees et submodules non gérés (revision null → clé = version + CRC, comme une archive). Viser main, pas 11.0/bf.
