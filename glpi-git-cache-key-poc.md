@@ -21,4 +21,6 @@ Retours de Cédric (PR #26450, 2026-12-08) : `sha1_file('.git/HEAD')` refusé (H
 
 Nettoyage des namespaces Redis obsolètes (retour CodeRabbit du 2026-12-09) : écarté par Johan, trop de modifications pour trop peu de gain ; on répond « limite connue ».
 
-**How to apply:** limites restantes — anciennes clés Redis/Memcached orphelines (sans TTL) ; reftable, worktrees et submodules non gérés (revision null → clé = version + CRC, comme une archive). Viser main, pas 11.0/bf.
+Review d'Adrien (2026-12-09), appliquée : révision seulement hors dev/test via `Environment::getCacheVersion()` (GLPI_FILES_VERSION redevient celui de main, l'env n'est pas connu dans constants.php) ; surveillance rétablie si révision illisible, car `version/x.y.z` est vide dans le dépôt (CRC constant) et reftable sera le défaut de Git 3.0. Piste écartée pour l'instant : hash de `.git/reftable/tables.list` comme clé.
+
+**How to apply:** limites restantes — anciennes clés Redis/Memcached orphelines (sans TTL) ; reftable, worktrees et submodules non gérés (revision null → surveillance des ressources en prod, comme avant la PR). Viser main, pas 11.0/bf.
