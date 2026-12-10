@@ -22,3 +22,4 @@
 - [Frontend modernization roadmap](frontend-modernization-roadmap.md) — glpiinventory : sortir les vieilles libs JS, migrer Twig puis a11y ; incrément 1 fait
 - [No verbose changelog](no-verbose-changelog.md) — don't add CHANGELOG.md entries by default (core team); wait for a reviewer to ask
 - [PoC clé de cache git](glpi-git-cache-key-poc.md) — révision git dans GLPI_FILES_VERSION au lieu du debug forcé (suite PR #26300)
+- [Archive de release > 100 Mo](glpi-release-archive-size.md) — nightlies en échec, branches 11.0/12.0 reduce-release-archive-size, xz retenu, piège getMiniFile
