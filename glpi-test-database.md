@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 480bac13-2fe3-493f-b485-81358ee965dd
-  modified: 2026-09-25T09:08:44.700Z
+  modified: 2026-12-11T11:14:47.603Z
 ---
 
 La base `glpi_claude` est celle mise à disposition pour lancer les tests GLPI. Les identifiants
@@ -27,3 +27,5 @@ de `UserTest::test*PdfFont*` / `testPdffontPreference` (polices PDF absentes) et
 sautés (extension `php-ldap` non installée). Voir [[glpi-checkout-location]].
 
 Sur cronos, `glpi_claude` n'existe pas et l'utilisateur MySQL `glpi` ne peut pas la créer (erreur 1044, constaté le 2026-11-26) : demander une base à Johan plutôt que réinstaller une base partagée avec d'autres worktrees.
+
+Sur cronos, `tests/config/config_db.php` pointe sur `glpi_atoum`, qui suit la 12.0. Pour une branche 11.0, Johan a accepté le 2026-12-11 qu'on utilise `glpi_26252_tests` (base 11.0, mise à jour en 11.0.15-dev) : sauvegarder la config, changer `dbdefault`, lancer `database:update --env=testing`, puis restaurer `glpi_atoum`. Demander avant chaque mise à jour de schéma.
