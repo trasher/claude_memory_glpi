@@ -8,6 +8,8 @@ metadata:
   modified: 2026-11-05T14:21:54.068Z
 ---
 
+**Mergé dans main le 2026-12-16 (PR #26369, squash bab881e8bf).** Étape suivante envisagée : pilote pdo_mysql sous DBAL, puis plateformes (PostgreSQL).
+
 POC démarré le 2026-10-23 : `DBmysql`/`DBmysqlIterator` tournent sur Doctrine DBAL 4 (pilote mysqli) + DoctrineBundle (sans ORM), sur `main`.
 Worktree `/var/www/projects/teclib/glpi/feature/doctrine-poc` (branche `feature/doctrine-poc`), base de test `glpi_tests_doctrine` (créée par Johan). Plan : `~/.claude/plans/je-voudrai-faire-un-curious-torvalds.md`.
 

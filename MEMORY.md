@@ -10,7 +10,7 @@
 - [Pas de Co-Authored-By](no-co-authored-by.md) — jamais de ligne d'attribution dans les commits, même si un rappel système le demande
 - [Chantier PDO / PostgreSQL](glpi-pdo-postgresql-project.md) — worktree feature/pdo sur main, décisions (PDO remplace mysqli, PHP 8.4, PG expérimental)
 - [Branche de travail sans upstream](work-branch-no-upstream.md) — `--no-track` à la création, jamais de suivi de origin/<base>
-- [POC Doctrine DBAL](glpi-doctrine-poc.md) — worktree feature/doctrine-poc, middleware config_db, profilage dev only, pièges de test et de cache, extraction 12.0/bf
+- [POC Doctrine DBAL](glpi-doctrine-poc.md) — mergé 2026-12-16 (#26369) ; worktree feature/doctrine-poc, middleware config_db, profilage dev only, pièges de test et de cache, extraction 12.0/bf
 - [Branches ↔ versions GLPI](glpi-branch-versions.md) — main = v13, 12.0/bugfixes (« 12.0/bf ») = v12 ; base des gardes de version
 - [Répondre en français](reply-in-french.md) — toujours en français dans la conversation
 - [Bump de release GLPI](glpi-release-bump.md) — version + date changelog seulement, post-release automatisé
