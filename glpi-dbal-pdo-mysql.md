@@ -16,5 +16,8 @@ Décisions de Johan (2026-12-16) :
 - PHP 8.4 minimum pour main, pour `Pdo\Mysql::getWarningCount()` — à documenter dûment (CHANGELOG/UPGRADE, exigences).
 - L'extension mysqli n'est plus exigée ; pdo_mysql la remplace ; les modes MYSQLI_* des méthodes dépréciées restent acceptés par valeur.
 
+- SSL : parité mysqli conservée (décision du 2026-12-16) — `DEFAULT` comme liste de chiffrements quand aucune option SSL n'est donnée (PDO n'active SSL qu'avec une option non vide), vérification du certificat serveur désactivée sans CA. Plus strict possible plus tard avec une option explicite (`dbsslverify`).
+- Poussée sur le fork le 2026-12-16 (d52e4e6169) pour une PR de pré-revue ouverte par Johan.
+
 **Why:** étape prévue après DBAL, préalable aux autres plateformes (PostgreSQL).
 **How to apply:** l'ancien chantier [[glpi-pdo-postgresql-project]] (abstraction maison) est largement obsolète ; y reprendre seulement ce qui sert. Le MariaDB local a dû charger ses tables de fuseaux horaires (fait par Johan) sinon DBTest échoue sur « Unknown time zone 'UTC' ».
